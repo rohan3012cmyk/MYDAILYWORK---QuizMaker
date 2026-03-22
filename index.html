@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QuizMaker – Make & Take Quizzes!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <div class="nav-logo">Quiz<span>Maker</span> 🎯</div>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="showPage('home')">🏠 Home</button>
+      <button class="nav-btn" onclick="showPage('listing')">📋 Browse Quizzes</button>
+      <button class="nav-btn" onclick="showPage('create')">➕ Create Quiz</button>
+      <div id="navUser" class="nav-user hidden"></div>
+      <button class="nav-btn" id="authBtn" onclick="showPage('auth')">🔐 Login</button>
+    </div>
+  </nav>
+
+  <!-- ===== HOME PAGE ===== -->
+  <section class="page active" id="page-home">
+    <div class="home-hero">
+      <div class="hero-badge">✨ Free Online Quiz Platform</div>
+      <h1>Create & Take <span class="highlight">Quizzes</span> in Minutes!</h1>
+      <p class="hero-sub">Build your own quizzes, share them with friends, and challenge yourself with quizzes made by others.</p>
+      <div class="hero-btns">
+        <button class="btn-primary big-btn bounce-btn" onclick="showPage('create')">🚀 Create a Quiz</button>
+        <button class="btn-outline big-btn" onclick="showPage('listing')">🔍 Browse Quizzes</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card"><span class="stat-num" id="totalQuizzes">0</span><span>Quizzes</span></div>
+        <div class="stat-card"><span class="stat-num" id="totalUsers">0</span><span>Users</span></div>
+        <div class="stat-card"><span class="stat-num">∞</span><span>Fun!</span></div>
+      </div>
+    </div>
+
+    <div class="features-section">
+      <h2>Why QuizMaker? 🤔</h2>
+      <div class="features-grid">
+        <div class="feature-card" style="--delay:0.1s">
+          <div class="feature-icon">📝</div>
+          <h3>Easy Creation</h3>
+          <p>Build quizzes with multiple-choice questions super easily. No tech skills needed!</p>
+        </div>
+        <div class="feature-card" style="--delay:0.2s">
+          <div class="feature-icon">⚡</div>
+          <h3>Instant Results</h3>
+          <p>Get your score and see the correct answers right after finishing the quiz.</p>
+        </div>
+        <div class="feature-card" style="--delay:0.3s">
+          <div class="feature-icon">🔒</div>
+          <h3>User Accounts</h3>
+          <p>Register and login to save your quizzes and track your progress over time.</p>
+        </div>
+        <div class="feature-card" style="--delay:0.4s">
+          <div class="feature-icon">📱</div>
+          <h3>Works Everywhere</h3>
+          <p>Fully responsive – works perfectly on phones, tablets, and desktops!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AUTH PAGE ===== -->
+  <section class="page" id="page-auth">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="loginTab" onclick="switchTab('login')">🔑 Login</button>
+          <button class="auth-tab" id="registerTab" onclick="switchTab('register')">📝 Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm">
+          <h2>Welcome Back! 👋</h2>
+          <p class="form-sub">Login to access your quizzes</p>
+          <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="loginUsername" placeholder="Enter your username" />
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" />
+          </div>
+          <div id="loginError" class="error-msg hidden"></div>
+          <button class="btn-primary full-btn" onclick="handleLogin()">Login 🚀</button>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerForm" class="hidden">
+          <h2>Join QuizMaker! 🎉</h2>
+          <p class="form-sub">Create your free account</p>
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="regName" placeholder="Your full name" />
+          </div>
+          <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="regUsername" placeholder="Choose a username" />
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="regPassword" placeholder="Create a password" />
+          </div>
+          <div id="registerError" class="error-msg hidden"></div>
+          <button class="btn-primary full-btn" onclick="handleRegister()">Register 🎯</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CREATE QUIZ PAGE ===== -->
+  <section class="page" id="page-create">
+    <div class="create-container">
+      <div class="page-header">
+        <h2>📝 Create New Quiz</h2>
+        <p>Fill in the details below to build your quiz!</p>
+      </div>
+
+      <div class="create-card">
+        <div class="input-group">
+          <label>Quiz Title *</label>
+          <input type="text" id="quizTitle" placeholder="e.g. General Knowledge Quiz" />
+        </div>
+        <div class="input-group">
+          <label>Description</label>
+          <textarea id="quizDesc" placeholder="Write a short description of your quiz..." rows="3"></textarea>
+        </div>
+        <div class="input-group">
+          <label>Category</label>
+          <select id="quizCategory">
+            <option value="General">📚 General Knowledge</option>
+            <option value="Science">🔬 Science</option>
+            <option value="Math">➕ Math</option>
+            <option value="History">🏛️ History</option>
+            <option value="Sports">⚽ Sports</option>
+            <option value="Technology">💻 Technology</option>
+            <option value="Entertainment">🎬 Entertainment</option>
+          </select>
+        </div>
+
+        <div class="questions-section">
+          <div class="questions-header">
+            <h3>Questions</h3>
+            <button class="btn-outline small-btn" onclick="addQuestion()">+ Add Question</button>
+          </div>
+          <div id="questionsList"></div>
+        </div>
+
+        <div class="create-actions">
+          <div id="createError" class="error-msg hidden"></div>
+          <button class="btn-primary" onclick="saveQuiz()">💾 Save Quiz</button>
+          <button class="btn-ghost" onclick="showPage('home')">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LISTING PAGE ===== -->
+  <section class="page" id="page-listing">
+    <div class="listing-container">
+      <div class="page-header">
+        <h2>📋 Browse Quizzes</h2>
+        <p>Pick a quiz and start playing!</p>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="🔍 Search quizzes..." oninput="filterQuizzes()" />
+        <select id="filterCategory" onchange="filterQuizzes()">
+          <option value="">All Categories</option>
+          <option value="General">📚 General</option>
+          <option value="Science">🔬 Science</option>
+          <option value="Math">➕ Math</option>
+          <option value="History">🏛️ History</option>
+          <option value="Sports">⚽ Sports</option>
+          <option value="Technology">💻 Technology</option>
+          <option value="Entertainment">🎬 Entertainment</option>
+        </select>
+      </div>
+      <div id="quizGrid" class="quiz-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== TAKING QUIZ PAGE ===== -->
+  <section class="page" id="page-taking">
+    <div class="taking-container">
+      <div class="quiz-top-bar">
+        <button class="btn-ghost small-btn" onclick="showPage('listing')">← Exit</button>
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="progressFill"></div>
+          </div>
+          <span id="progressText">Question 1 of 5</span>
+        </div>
+        <div class="quiz-timer" id="timerDisplay">⏱ 0s</div>
+      </div>
+
+      <div class="question-card" id="questionCard">
+        <div class="question-num" id="questionNum">Question 1</div>
+        <h2 class="question-text" id="questionText"></h2>
+        <div class="options-grid" id="optionsGrid"></div>
+        <div class="quiz-nav">
+          <button class="btn-outline" id="prevBtn" onclick="prevQuestion()">← Prev</button>
+          <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESULTS PAGE ===== -->
+  <section class="page" id="page-results">
+    <div class="results-container">
+      <div class="results-card">
+        <div class="result-emoji" id="resultEmoji">🏆</div>
+        <h2 id="resultTitle">Quiz Complete!</h2>
+        <div class="score-circle">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#e0e0e0" stroke-width="10"/>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="var(--green)" stroke-width="10"
+              stroke-dasharray="327" stroke-dashoffset="327"
+              id="scoreCircle" stroke-linecap="round"
+              transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="score-text">
+            <span id="scoreNum">0</span>
+            <small id="scoreDenom">/10</small>
+          </div>
+        </div>
+        <p class="score-msg" id="scoreMsg"></p>
+
+        <div id="answerReview" class="answer-review"></div>
+
+        <div class="results-actions">
+          <button class="btn-primary" onclick="retakeQuiz()">🔄 Retake Quiz</button>
+          <button class="btn-outline" onclick="showPage('listing')">📋 Browse More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOAST ===== -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
